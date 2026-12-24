@@ -228,16 +228,17 @@ def draw():
     cv.thick_line(246, 330, 292, 344, 14, orange_dark, 0.7)
     cv.thick_line(564, 330, 518, 344, 14, orange_dark, 0.7)
 
-    # wide innocent eyes, glancing up and away from the mug
+    # wide innocent eyes, glancing up and away from the mug: the denial
+    # must read before the spill does, so the eyes carry the joke
     for cx in (330, 480):
-        cv.ellipse(cx, 338, 54, 64, hx("#ffffff"))
-        cv.circle(cx + 24, 314, 31, hx("#3f9e57"))     # iris, looking away
-        cv.circle(cx + 28, 311, 16, hx("#1c1c1c"))     # pupil
-        cv.circle(cx + 36, 301, 7, hx("#ffffff"))      # sparkle
-        cv.circle(cx + 18, 324, 3.5, hx("#ffffff"))
+        cv.ellipse(cx, 338, 58, 68, hx("#ffffff"))
+        cv.circle(cx + 26, 312, 33, hx("#3f9e57"))     # iris, looking away
+        cv.circle(cx + 30, 309, 17, hx("#1c1c1c"))     # pupil
+        cv.circle(cx + 38, 299, 7, hx("#ffffff"))      # sparkle
+        cv.circle(cx + 20, 322, 3.5, hx("#ffffff"))
     # raised brows: who, me?
-    cv.arc(330, 292, 52, 30, 1.15 * math.pi, 1.85 * math.pi, 9, orange_deep, 0.85)
-    cv.arc(480, 292, 52, 30, 1.15 * math.pi, 1.85 * math.pi, 9, orange_deep, 0.85)
+    cv.arc(330, 284, 54, 30, 1.15 * math.pi, 1.85 * math.pi, 9, orange_deep, 0.85)
+    cv.arc(480, 284, 54, 30, 1.15 * math.pi, 1.85 * math.pi, 9, orange_deep, 0.85)
     # nose + tiny flat mouth
     cv.polygon([(386, 402), (424, 402), (405, 424)], hx("#e56b7c"))
     cv.thick_line(405, 424, 405, 438, 6, hx("#9c4a34"))
@@ -303,12 +304,13 @@ def draw():
     cv.thick_line(690, 908, 714, 938, 13, orange_dark, 0.75)
     cv.circle(746, 856, 24, cream)                       # cream tail tip
     cv.circle(750, 870, 15, coffee, 0.88)                # ...dipped in coffee
-    cv.ellipse(754, 906, 7, 13, coffee, 0.92)            # falling drip
+    cv.ellipse(754, 908, 8, 15, coffee, 0.95)            # falling drip
 
     # ---- the evidence: wet paw prints, mug -> cat, on bare table ----
-    paw_print(cv, 592, 978, 0.95, coffee, 0.95)
-    paw_print(cv, 478, 990, 0.88, coffee, 0.92)
-    paw_print(cv, 372, 980, 0.82, coffee, 0.9)
+    # sized to read at thumbnail scale: innocence obvious, evidence too
+    paw_print(cv, 592, 976, 1.08, coffee, 0.97)
+    paw_print(cv, 474, 988, 1.0, coffee, 0.95)
+    paw_print(cv, 362, 978, 0.94, coffee, 0.93)
 
     # steam curls over the fresh spill
     for (x, y) in ((612, 648), (668, 618)):
